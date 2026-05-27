@@ -3,7 +3,7 @@
 import { useMemo } from "react"
 import { FileText, DollarSign, ExternalLink, Info } from "lucide-react"
 import { useStore } from "@/lib/store"
-import { VISA_TEMPLATES, getTemplateForRoute } from "@/data/templates"
+import { getTemplateForRoute } from "@/data/templates"
 import { StatusBadge } from "@/components/shared/status-badge"
 import { ConfidenceBadge } from "@/components/shared/confidence-badge"
 import { CostDisplay } from "@/components/shared/cost-display"
@@ -34,8 +34,6 @@ export default function VisaPage() {
   const { state, seed, wizard, setDocStatus } = useStore()
 
   const documents = seed?.documents ?? []
-  const costs = seed?.costs ?? []
-  const tasks = seed?.tasks ?? []
 
   const template = useMemo(() => {
     if (!wizard) return null
@@ -43,13 +41,8 @@ export default function VisaPage() {
   }, [wizard])
 
   const visaCosts = useMemo(
-    () => costs.filter((c) => c.category === "visa" || c.category === "documents"),
-    [costs]
-  )
-
-  const visaTasks = useMemo(
-    () => tasks.filter((t) => t.category === "visa"),
-    [tasks]
+    () => (seed?.costs ?? []).filter((c) => c.category === "visa" || c.category === "documents"),
+    [seed?.costs]
   )
 
   if (!seed || !wizard) {

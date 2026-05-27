@@ -35,7 +35,7 @@ function borderColor(item: { confidence: string; needsLiveQuote: boolean; needsU
 
 export default function ResearchPage() {
   const { state, seed, setNote } = useStore()
-  const research = seed?.research ?? []
+  const research = useMemo(() => seed?.research ?? [], [seed?.research])
 
   const [activeConfidence, setActiveConfidence] = useState<CostConfidence | null>(null)
 

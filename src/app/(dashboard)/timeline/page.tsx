@@ -34,7 +34,7 @@ function getMilestoneStatus(
 export default function TimelinePage() {
   const { state, seed, setTaskStatus } = useStore()
 
-  const milestones = seed?.timeline ?? []
+  const milestones = useMemo(() => seed?.timeline ?? [], [seed?.timeline])
 
   const { completed, inProgress, total, pct } = useMemo(() => {
     const total = milestones.length
@@ -100,7 +100,7 @@ export default function TimelinePage() {
         {/* Vertical line */}
         <div className="absolute left-[19px] top-4 bottom-4 w-0.5 bg-border" />
 
-        {milestones.map((milestone, idx) => {
+        {milestones.map((milestone) => {
           const effStatus = getMilestoneStatus(milestone, state.taskStatus)
 
           const dotColor =

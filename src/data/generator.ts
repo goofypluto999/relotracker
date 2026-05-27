@@ -19,7 +19,6 @@ export function generateSeedData(answers: WizardAnswers): SeedData {
   counter = 0
   const template = getTemplateForRoute(answers.destinationCountry, answers.visaType)
   const primaryPerson = answers.people[0] || "You"
-  const allPeople = answers.people.length > 0 ? answers.people.join(", ") : "You"
   const currency = answers.budgetCurrency || template.costs[0]?.currency || "USD"
   const now = today()
 

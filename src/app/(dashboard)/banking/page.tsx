@@ -17,7 +17,6 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Textarea } from "@/components/ui/textarea"
-import { Separator } from "@/components/ui/separator"
 import type { Task } from "@/types/database"
 
 const BANKING_NOTE_KEY = "banking-notes"
@@ -36,17 +35,14 @@ function getTaskEffective(
 export default function BankingPage() {
   const { state, seed, wizard, setTaskStatus, setNote } = useStore()
 
-  const tasks = seed?.tasks ?? []
-  const providers = seed?.providers ?? []
-
   const bankingTasks = useMemo(
-    () => tasks.filter((t) => t.category === "banking"),
-    [tasks]
+    () => (seed?.tasks ?? []).filter((t) => t.category === "banking"),
+    [seed?.tasks]
   )
 
   const bankingProviders = useMemo(
-    () => providers.filter((p) => p.category === "banking"),
-    [providers]
+    () => (seed?.providers ?? []).filter((p) => p.category === "banking"),
+    [seed?.providers]
   )
 
   const noteValue = state.notes[BANKING_NOTE_KEY] ?? ""

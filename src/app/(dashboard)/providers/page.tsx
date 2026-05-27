@@ -20,7 +20,7 @@ const STATUS_OPTIONS: { value: UserStatus; label: string }[] = [
 
 export default function ProvidersPage() {
   const { state, seed, setNote } = useStore()
-  const providers = seed?.providers ?? []
+  const providers = useMemo(() => seed?.providers ?? [], [seed?.providers])
 
   const [activeCategory, setActiveCategory] = useState<string | null>(null)
 

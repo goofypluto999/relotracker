@@ -17,7 +17,6 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Textarea } from "@/components/ui/textarea"
-import { Separator } from "@/components/ui/separator"
 import type { Task } from "@/types/database"
 
 const TAX_NOTE_KEY = "income-tax-notes"
@@ -36,17 +35,14 @@ function getTaskEffective(
 export default function IncomeTaxPage() {
   const { state, seed, wizard, setTaskStatus, setNote } = useStore()
 
-  const tasks = seed?.tasks ?? []
-  const research = seed?.research ?? []
-
   const taxTasks = useMemo(
-    () => tasks.filter((t) => t.category === "tax" || t.category === "finance"),
-    [tasks]
+    () => (seed?.tasks ?? []).filter((t) => t.category === "tax" || t.category === "finance"),
+    [seed?.tasks]
   )
 
   const taxResearch = useMemo(
-    () => research.filter((r) => r.section === "tax" || r.section === "income"),
-    [research]
+    () => (seed?.research ?? []).filter((r) => r.section === "tax" || r.section === "income"),
+    [seed?.research]
   )
 
   const noteValue = state.notes[TAX_NOTE_KEY] ?? ""

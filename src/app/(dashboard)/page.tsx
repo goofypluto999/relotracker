@@ -34,18 +34,17 @@ function getTaskEffective(
 }
 
 export default function DashboardPage() {
-  const { state, seed, wizard, setTaskStatus, setSavingsAmount } = useStore()
+  const { state, seed, setTaskStatus, setSavingsAmount } = useStore()
 
-  const tasks = seed?.tasks ?? []
-  const documents = seed?.documents ?? []
-  const risks = seed?.risks ?? []
-  const research = seed?.research ?? []
-  const savingsTargets = seed?.savingsTargets ?? []
-  const timeline = seed?.timeline ?? []
+  const tasks = useMemo(() => seed?.tasks ?? [], [seed?.tasks])
+  const savingsTargets = useMemo(() => seed?.savingsTargets ?? [], [seed?.savingsTargets])
 
   // ----- readiness calculations -----
 
   const readiness = useMemo(() => {
+    const documents = seed?.documents ?? []
+    const timeline = seed?.timeline ?? []
+
     if (tasks.length === 0 && documents.length === 0)
       return { overall: 0, visa: 0, docs: 0, housing: 0, savings: 0, timeline: 0 }
 
@@ -87,7 +86,7 @@ export default function DashboardPage() {
     const overall = Math.round((visa + docsPct + housing + savPct + tlPct) / 5)
 
     return { overall, visa, docs: docsPct, housing, savings: savPct, timeline: tlPct }
-  }, [tasks, documents, savingsTargets, timeline, state.taskStatus, state.docStatus, state.savingsAmounts])
+  }, [tasks, seed?.documents, savingsTargets, seed?.timeline, state.taskStatus, state.docStatus, state.savingsAmounts])
 
   // ----- next 5 actions -----
 
@@ -110,19 +109,19 @@ export default function DashboardPage() {
   // ----- open risks -----
 
   const openRisks = useMemo(
-    () => risks.filter((r) => r.status === "open" || r.status === "accepted"),
-    [risks]
+    () => (seed?.risks ?? []).filter((r) => r.status === "open" || r.status === "accepted"),
+    [seed?.risks]
   )
 
   // ----- unverified research -----
 
   const unverifiedResearch = useMemo(
     () =>
-      research.filter(
+      (seed?.research ?? []).filter(
         (r) =>
           r.confidence !== "verified" || r.needsLiveQuote || r.needsUserInput
       ),
-    [research]
+    [seed?.research]
   )
 
   if (!seed) {

@@ -21,7 +21,6 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
-import { Separator } from "@/components/ui/separator"
 import type { Task, CostType } from "@/types/database"
 
 const TASK_STATUS_OPTIONS = [
@@ -51,17 +50,14 @@ function getTaskEffective(
 export default function UtilitiesPage() {
   const { state, seed, setTaskStatus, setNote } = useStore()
 
-  const costs = seed?.costs ?? []
-  const tasks = seed?.tasks ?? []
-
   const utilityCosts = useMemo(
-    () => costs.filter((c) => c.category === "utilities"),
-    [costs]
+    () => (seed?.costs ?? []).filter((c) => c.category === "utilities"),
+    [seed?.costs]
   )
 
   const utilityTasks = useMemo(
-    () => tasks.filter((t) => t.category === "utilities"),
-    [tasks]
+    () => (seed?.tasks ?? []).filter((t) => t.category === "utilities"),
+    [seed?.tasks]
   )
 
   const utilityNotes = state.notes["utilities-notes"] ?? ""

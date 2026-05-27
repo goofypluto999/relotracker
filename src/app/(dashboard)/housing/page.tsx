@@ -47,15 +47,14 @@ function getTaskEffective(
 export default function HousingPage() {
   const { state, seed, wizard, setTaskStatus, setDocStatus } = useStore()
 
-  const tasks = seed?.tasks ?? []
-  const searchZones = seed?.searchZones ?? []
+  const searchZones = useMemo(() => seed?.searchZones ?? [], [seed?.searchZones])
   const excludedZones = seed?.excludedZones ?? []
   const housingListings = seed?.housingListings ?? []
   const neighbourhoods = seed?.neighbourhoods ?? []
 
   const housingTasks = useMemo(
-    () => tasks.filter((t) => t.category === "housing"),
-    [tasks]
+    () => (seed?.tasks ?? []).filter((t) => t.category === "housing"),
+    [seed?.tasks]
   )
 
   const primaryZones = useMemo(
@@ -69,14 +68,18 @@ export default function HousingPage() {
   )
 
   const mustHaves = useMemo(() => {
-    if (!wizard?.priorities) return []
-    return wizard.priorities.slice(0, Math.ceil(wizard.priorities.length / 2))
-  }, [wizard?.priorities])
+    if (!wizard) return []
+    const priorities = wizard.priorities
+    if (!priorities) return []
+    return priorities.slice(0, Math.ceil(priorities.length / 2))
+  }, [wizard])
 
   const niceToHaves = useMemo(() => {
-    if (!wizard?.priorities) return []
-    return wizard.priorities.slice(Math.ceil(wizard.priorities.length / 2))
-  }, [wizard?.priorities])
+    if (!wizard) return []
+    const priorities = wizard.priorities
+    if (!priorities) return []
+    return priorities.slice(Math.ceil(priorities.length / 2))
+  }, [wizard])
 
   if (!seed || !wizard) {
     return (

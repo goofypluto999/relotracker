@@ -3,7 +3,6 @@ import type { NextRequest } from "next/server"
 
 export async function middleware(req: NextRequest) {
   const isLoginPage = req.nextUrl.pathname === "/login"
-  const isSetupPage = req.nextUrl.pathname === "/setup"
   const authCookie = req.cookies.get("rt-auth")
   const isAuthenticated = authCookie?.value === "authenticated"
 

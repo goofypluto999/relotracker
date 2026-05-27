@@ -50,8 +50,6 @@ function isUrl(str: string): boolean {
 
 export default function NotesPage() {
   const { state, seed, setNote } = useStore()
-  const seedDecisions = seed?.decisions ?? []
-
   const [showForm, setShowForm] = useState(false)
   const [form, setForm] = useState<DecisionFormData>(EMPTY_FORM)
   const [activeConfidence, setActiveConfidence] = useState<CostConfidence | null>(null)
@@ -61,6 +59,7 @@ export default function NotesPage() {
 
   // Merge seed decisions + user-added decisions from notes
   const allDecisions: Decision[] = useMemo(() => {
+    const seedDecisions = seed?.decisions ?? []
     const userDecisions: Decision[] = []
     for (const [key, value] of Object.entries(state.notes)) {
       if (key.startsWith("decision-") && value) {
@@ -73,7 +72,7 @@ export default function NotesPage() {
       }
     }
     return [...seedDecisions, ...userDecisions]
-  }, [seedDecisions, state.notes])
+  }, [seed?.decisions, state.notes])
 
   const filtered = useMemo(() => {
     if (!activeConfidence) return allDecisions

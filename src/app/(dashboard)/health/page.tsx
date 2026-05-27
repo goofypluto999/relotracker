@@ -48,23 +48,19 @@ function getTaskEffective(
 export default function HealthPage() {
   const { state, seed, wizard, setTaskStatus, setNote } = useStore()
 
-  const providers = seed?.providers ?? []
-  const costs = seed?.costs ?? []
-  const tasks = seed?.tasks ?? []
-
   const insuranceProviders = useMemo(
-    () => providers.filter((p) => p.category === "insurance"),
-    [providers]
+    () => (seed?.providers ?? []).filter((p) => p.category === "insurance"),
+    [seed?.providers]
   )
 
   const insuranceCosts = useMemo(
-    () => costs.filter((c) => c.category === "insurance"),
-    [costs]
+    () => (seed?.costs ?? []).filter((c) => c.category === "insurance"),
+    [seed?.costs]
   )
 
   const healthTasks = useMemo(
-    () => tasks.filter((t) => t.category === "health"),
-    [tasks]
+    () => (seed?.tasks ?? []).filter((t) => t.category === "health"),
+    [seed?.tasks]
   )
 
   if (!seed) {

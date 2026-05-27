@@ -21,7 +21,6 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
-import { Separator } from "@/components/ui/separator"
 import type { Task, CostType } from "@/types/database"
 
 const SHIPPING_CATEGORIES = ["shipping", "travel"]
@@ -47,17 +46,14 @@ function getTaskEffective(
 export default function ShippingPage() {
   const { state, seed, setTaskStatus, setNote } = useStore()
 
-  const tasks = seed?.tasks ?? []
-  const costs = seed?.costs ?? []
-
   const shippingTasks = useMemo(
-    () => tasks.filter((t) => SHIPPING_CATEGORIES.includes(t.category)),
-    [tasks]
+    () => (seed?.tasks ?? []).filter((t) => SHIPPING_CATEGORIES.includes(t.category)),
+    [seed?.tasks]
   )
 
   const shippingCosts = useMemo(
-    () => costs.filter((c) => SHIPPING_CATEGORIES.includes(c.category)),
-    [costs]
+    () => (seed?.costs ?? []).filter((c) => SHIPPING_CATEGORIES.includes(c.category)),
+    [seed?.costs]
   )
 
   const flightNotes = state.notes["shipping-flight-planning"] ?? ""

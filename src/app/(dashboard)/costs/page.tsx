@@ -38,7 +38,7 @@ const ALL_CONFIDENCES: CostConfidence[] = [
 
 export default function CostsPage() {
   const { seed } = useStore()
-  const costs = seed?.costs ?? []
+  const costs = useMemo(() => seed?.costs ?? [], [seed?.costs])
 
   const [activeCategory, setActiveCategory] = useState<string | null>(null)
   const [activeConfidence, setActiveConfidence] = useState<CostConfidence | null>(null)
