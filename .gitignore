@@ -30,8 +30,22 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
+# env files
 .env*
+!.env.example
+
+# knowledge management
+brain/
+second-brain/
+.obsidian/
+lightrag/
+LightRAG/
+.lightrag/
+vault/
+.vault/
+memory/
+knowledge/
+*.canvas
 
 # vercel
 .vercel
